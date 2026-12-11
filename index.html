@@ -1,10 +1,14 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교무부 크리스마스 마니또</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background-color:#fbf3e5;background-image:radial-gradient(#dbb791 1px,transparent 1px);background-size:20px 20px;color:#23483c;font:16px/1.6 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:35px 18px}header{text-align:center;background:#205343;color:#fff7e6;border:6px double #ccab70;border-radius:28px;padding:25px 12px}h1{margin:4px;font: bold clamp(28px,6vw,48px)/1.4 Georgia,serif}h2{font-size:20px;margin:0 0 12px}.scene{font-size:42px;letter-spacing:.12em}section{background:#fffcf5;border:1px solid #ddcdb1;border-radius:19px;margin:16px 0;padding:20px}label{display:block;margin:10px 0}input,textarea{font:inherit;padding:9px;width:100%;border:1px solid #baa98e;border-radius:9px;background:white}button{font:inherit;cursor:pointer;border:0;border-radius:12px;background:#963e3d;color:white;padding:9px 15px;margin:4px}#clouds{display:flex;flex-wrap:wrap;gap:14px}.cloud{border-radius:24px;background:#edf1e7;padding:9px 18px;overflow-wrap:anywhere}.cloud small{display:block}output{display:block;color:#823534;font-weight:bold;margin-top:12px}p{margin:6px 0}
-.bubble{background:white;border-radius:14px 14px 14px 2px;padding:4px 12px;margin:7px 0}.arrow{color:#972953;border-bottom:2px solid #d77c99;padding:5px;font-weight:bold}.cloud button{font-size:12px;padding:2px 7px}.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}.snow i{position:absolute;top:-30px;color:white;text-shadow:0 0 2px #71988f,0 1px 3px #9bbdb4;font-style:normal;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,calc(100vh + 50px)) rotate(160deg)}}@media(prefers-reduced-motion:reduce){.snow i{animation-play-state:paused}}</style><div class="snow" aria-hidden="true"></div><main><header><div class="scene" aria-hidden="true">✦ 🎄 🎁 ✦</div><h1>교무부 크리스마스 마니또</h1><p>12월 14일 오전 8시 · 내 마니또 확인<br>12월 24일 낮 12시 · 전체 공개</p></header>
+*{box-sizing:border-box}body{margin:0;background-color:#fbf3e5;background-image:radial-gradient(#dbb791 1px,transparent 1px);background-size:20px 20px;color:#23483c;font:16px/1.6 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:35px 18px}header{text-align:center;background:#205343;color:#fff7e6;border:6px double #ccab70;border-radius:28px;padding:25px 12px}h1{margin:4px;font: bold clamp(28px,6vw,48px)/1.4 Georgia,serif}h2{font-size:20px;margin:0 0 12px}.scene{font-size:42px;letter-spacing:.12em}section{background:#fffcf5;border:1px solid #ddcdb1;border-radius:19px;margin:16px 0;padding:20px}label{display:block;margin:10px 0}select,input,textarea{font:inherit;padding:9px;width:100%;border:1px solid #baa98e;border-radius:9px;background:white}button{font:inherit;cursor:pointer;border:0;border-radius:12px;background:#963e3d;color:white;padding:9px 15px;margin:4px}#clouds{display:flex;flex-wrap:wrap;gap:14px}.cloud{border-radius:24px;background:#edf1e7;padding:9px 18px;overflow-wrap:anywhere}.cloud small{display:block}output{display:block;color:#823534;font-weight:bold;margin-top:12px}p{margin:6px 0}
+.bubble{background:white;border-radius:14px 14px 14px 2px;padding:4px 12px;margin:7px 0}.arrow{color:#972953;border-bottom:2px solid #d77c99;padding:5px;font-weight:bold}.cloud button{font-size:12px;padding:2px 7px}.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}.snow i{position:absolute;top:-30px;color:white;text-shadow:0 0 2px #71988f,0 1px 3px #9bbdb4;font-style:normal;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,calc(100vh + 50px)) rotate(160deg)}}.snow.paused i{animation-play-state:paused}</style><div class="snow" aria-hidden="true"></div><main><header><button id="snowToggle" type="button">눈 잠시 멈추기</button><div class="scene" aria-hidden="true">✦ 🎄 🎁 ✦</div><h1>교무부 크리스마스 마니또</h1><p>12월 14일 오전 8시 · 내 마니또 확인<br>12월 24일 낮 12시 · 전체 공개</p></header>
 <section><h2>우리들의 크리스마스</h2><div id="clouds">불러오는 중…</div></section>
-<section><h2>내 마니또 우체통</h2><p>선물 예산은 총 1만 원 이내예요.</p><form id="form"><label>이름<input id="who" maxlength="24" required></label><label>비밀번호<input id="pass" type="password" required></label><div id="signup"><label>희망 상대 1순위 (선택)<input id="wish" maxlength="24"></label><label>희망 상대 2순위 (선택)<input id="wish2" maxlength="24"></label><button value="join">참가 신청</button></div><button value="mine">내 마니또 확인</button><label>내 이름 옆에 띄울 말풍선<textarea id="note" maxlength="100"></textarea></label><button value="add">말풍선 추가</button><label>내가 챙기는 사람에게 보낼 비밀 쪽지<textarea id="secret" maxlength="100"></textarea></label><small>한 번만 보낼 수 있어요. 받는 사람과 내용은 모두에게 공개돼요.</small><br><button value="arrow">💘 하트 화살 보내기</button></form><output id="statusbox" aria-live="polite"></output></section></main>
+<section><h2>내 마니또 우체통</h2><p>선물 예산은 총 1만 원 이내예요.</p><form id="form"><label>이름<input id="who" maxlength="24" required></label><label>비밀번호<input id="pass" type="password" required></label><div id="signup"><label>희망 상대 1순위 (선택)<select id="wish"></select></label><label>희망 상대 2순위 (선택)<select id="wish2"></select></label><button value="join">참가 신청</button></div><button value="mine">내 마니또 확인</button><label>내 이름 옆에 띄울 말풍선<textarea id="note" maxlength="100"></textarea></label><button value="add">말풍선 추가</button><label>내가 챙기는 사람에게 보낼 비밀 쪽지<textarea id="secret" maxlength="100"></textarea></label><small>한 번만 보낼 수 있어요. 받는 사람과 내용은 모두에게 공개돼요.</small><br><button value="arrow">💘 하트 화살 보내기</button></form><output id="statusbox" aria-live="polite"></output></section></main>
 <script src="config.js"></script><script>
+document.getElementById('snowToggle').onclick=e=>{
+ const paused=document.querySelector('.snow').classList.toggle('paused');
+ e.target.textContent=paused?'눈 다시 내리기':'눈 잠시 멈추기';
+};
 for(let i=0;i<48;i++){
  const flake=document.createElement('i');flake.textContent=i%4?'•':'❄';
  flake.style.left=Math.random()*100+'%';flake.style.fontSize=(10+Math.random()*13)+'px';
@@ -12,16 +16,27 @@ for(let i=0;i<48;i++){
  document.querySelector('.snow').append(flake);
 }
 const el=id=>document.getElementById(id);
+const staff=["김다인", "김미정", "박민지", "박옥진", "백창미", "손승연", "오윤희", "이지은", "장혜린", "한주환"];
+for(const id of ['wish','wish2']){
+ const menu=el(id);menu.add(new Option('선택 안 함',''));
+ for(const name of staff)menu.add(new Option(name,name));
+ menu.add(new Option('이름 직접 입력','__other'));
+ const entry=document.createElement('input');entry.maxLength=24;entry.hidden=true;entry.placeholder='선생님 성함';menu.after(entry);
+ menu.onchange=()=>entry.hidden=menu.value!=='__other';
+}
+function choice(id){const menu=el(id);return menu.value==='__other'?menu.nextElementSibling.value.trim():menu.value}
+
 async function call(action,id){
  if(!PROJECT_URL || !PUBLIC_KEY)throw Error('배포 설정 후 참가할 수 있어요.');
  const body={action};
- if(action!=='board')Object.assign(body,{who:el('who').value,pass:el('pass').value,wish_name:el('wish').value,wish_second:el('wish2').value,message:id || el(action==='arrow'?'secret':'note').value});
+ if(action!=='board')Object.assign(body,{who:el('who').value,pass:el('pass').value,wish_name:choice('wish'),wish_second:choice('wish2'),message:id || el(action==='arrow'?'secret':'note').value});
  const response=await fetch(PROJECT_URL.replace(/\/$/,'')+'/rest/v1/rpc/manitto_2026',{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  const data=await response.json();if(!response.ok)throw Error(data.message||'연결을 확인해 주세요.');
  render(data);return data;
 }
 function render(data){
  el('signup').hidden=data.phase!=='join';el('clouds').replaceChildren();
+ if(data.phase==='join'){el('clouds').textContent='참가자 명단은 12월 14일 오전 8시에 함께 공개돼요.';return data}
  for(const p of data.people){const card=document.createElement('div');card.className='cloud';card.textContent=p.name+(p.to?' → '+p.to:'');for(const bubble of p.bubbles){
  const msg=document.createElement('div');msg.className='bubble';msg.textContent=bubble.body;
  if(el('who').value.trim()===p.name){const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>call('remove',String(bubble.id)).catch(err=>el('statusbox').textContent=err.message);msg.append(del)}card.append(msg)}
